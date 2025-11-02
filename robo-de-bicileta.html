@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <form 
+        action="/envio-datos-registro" 
+        method="post" 
+        enctype="multipart/form-data" 
+        target="_blank" 
+        name="formularioDeRegistroEnClub" 
+        accept-charset="UTF-8"
+        id="miFormulario_robo">
+        
+        <!--================== Campos del formulario aquí ==================-->
+
+        <!--================== Datos personales ==================-->
+        <fieldset>
+            <legend>Registrar el robo de una bicicleta</legend>
+            <!--Fecha (Día)-->
+            <label for="fecha">Fecha del robo:</label>
+            <input type="date" id="fecha" name="fecha" required autofocus tabindex="1">
+            
+            <!--Tiempo (Hora)-->       
+            <label for="hora">Hora del robo:</label>
+            <input type="time" id="hora" name="hora" required tabindex="2">
+            
+            <!--Color (Color de la bicicleta)-->       
+            <label for="color">Color de la bicicleta:</label>
+            <input type="color" id="color" name="color" required tabindex="3">
+
+            <!--Rango (Rango de precio)-->          
+            <label for="precio">Precio de la bicicleta:</label>
+            <input type="range" id="precio" name="precio" min="0" max="1000" required tabindex="4"> <br> <br>
+
+            <!--Selector (Tipo de bicicleta)-->
+            <label for="tipo_de_bicicleta">Tipo de bicicleta:</label>
+            <select id="tipo_de_bicicleta" name="tipo_de_bicicleta" required tabindex="5">  
+            <!-- NOTA: La etiqueta optgroup la saque del enlace https://developer.mozilla.org/es/docs/Web/HTML/Reference/Elements/select
+                no aparece en los apuntes (o al menos no la he encontrado).-->
+                <option value="" disabled selected>-Selecciona un tipo-</option> <!-- Esto es para seleccionar un elemento de la lista solamente -->
+                <!-- Urbana -->
+                <optgroup label="Urbana">
+                    <option value="clasica">Bicicleta Clásica</option>
+                    <option value="plegable">Bicicleta Plegable</option>
+                    <option value="electrica">Bicicleta Eléctrica</option>
+                    <option value="commuter">Bicicleta Commuter</option>
+                </optgroup>
+                <!-- Montaña -->
+                <optgroup label="Montaña">
+                    <option value="sport">Bicicletas de tipo Sport</option>
+                    <option value="trail">Bicicletas de tipo Trail o Hard Tail</option>
+                    <option value="xc">Bicicletas para XC o Cross Country</option>
+                </optgroup>
+                <!-- Carreras -->
+                <optgroup label="Carreras">
+                    <option value="gran-fondo">Bicicletas Gran Fondo</option>
+                    <option value="racing">Bicicletas Racing</option>
+                    <option value="aero">Bicicletas Aero</option>
+                </optgroup>
+            </select> <br> <br>
+
+            <!--Selector Múltiple (Accesorios de la bicicleta)-->
+            <label for="accesorios">Accesorios de la bicicleta:</label>
+            <select id="accesorios" name="accesorios" multiple required tabindex="6">
+                <option value="" disabled selected>-Selecciona mínimo un tipo-</option> <!-- Esto es para seleccionar minimo uno-->
+                <option value="Ruedines">Ruedines</option>
+                <option value="Hinchadores">Hinchadores</option>
+                <option value="Rodillos">Rodillos</option>
+                <option value="Bomba">Bomba de aire</option>
+                <option value="Alforja">Alforja</option>
+                <option value="Silla">Silla portabebés</option>
+            </select> <br> <br>
+
+            <!--Lista de datos (¿Qué marca era?)-->
+            <label for="marca">¿Qué marca era?</label>
+            <select id="marca" name="marca" required tabindex="7">
+                <option value="" disabled selected>-Selecciona un tipo-</option> <!-- Lo mismo que el apartado anterior, para seleccionar uno en este caso-->
+                <option value="specialized">specialized</option>
+                <option value="trek">trek</option>
+                <option value="merida">merida</option>
+                <option value="scott">scott</option>
+                <option value="cube">cube</option>
+                <option value="lapierre">lapierre</option>
+                <option value="orbea">orbea</option>
+                <option value="cannondale">cannondale</option>
+                <option value="bmc">bmc</option>
+                <option value="canyon">canyon</option>
+                <option value="look">look</option>
+                <option value="protek">protek</option>
+                <option value="megamo">megamo</option>
+                <option value="pinarello">pinarello</option>
+                <option value="bianchi">bianchi</option>
+                <option value="bh">bh</option>
+                <option value="factor">factor</option>
+                <option value="ghost">ghost</option>
+                <option value="cervélo">cervélo</option>
+                <option value="argon">argon</option>
+            </select>
+        </fieldset>
+        
+        <!--================== Requisitos del formulario ==================-->
+        <input type="reset" value="Reiniciar" tabindex="9">
+        <input type="submit" value="Enviar" tabindex="10">
+        
+    </form>
+    <script src="main.js"></script>
+</body>
+</html>
